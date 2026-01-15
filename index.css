@@ -1,0 +1,85 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+.search-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.1fr) minmax(0, 1.1fr);
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+/* tablets */
+@media (max-width: 900px) {
+  .search-row {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+  .search-row select:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* phones */
+@media (max-width: 640px) {
+  .search-row {
+    grid-template-columns: 1fr;
+  }
+  .search-row > * {
+    width: 100%;
+  }
+}
+/* Global reset-ish */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+/* SEARCH PAGE LAYOUT */
+
+/* container from SearchAssets uses inline styles for background etc.,
+   so we only handle the grid of controls here */
+.search-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.1fr) minmax(0, 1.1fr);
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+/* tablet */
+@media (max-width: 900px) {
+  .search-row {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+
+  /* make the last select wrap under on its own row */
+  .search-row > *:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* phone */
+@media (max-width: 640px) {
+  .search-row {
+    grid-template-columns: 1fr;
+  }
+
+  .search-row > * {
+    width: 100%;
+  }
+}

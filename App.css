@@ -1,0 +1,145 @@
+:root {
+  --bg-main: #1f130c;      /* dark brown */
+  --bg-card: #2b1b11;     /* slightly lighter brown */
+  --accent: #c8a27a;      /* warm beige */
+  --accent-soft: #f4e4cf; /* cream */
+  --text-main: #fdf7ee;
+  --text-muted: #d3bfa4;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #3a2415 0, #120a06 40%, #050303 100%);
+  color: var(--text-main);
+}
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-card {
+  background: linear-gradient(135deg, var(--bg-card), #1a1009);
+  border-radius: 18px;
+  padding: 32px 40px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  width: 360px;
+  max-width: 90vw;
+  border: 1px solid rgba(200, 162, 122, 0.3);
+}
+
+.auth-title {
+  font-size: 26px;
+  margin-bottom: 4px;
+}
+
+.auth-subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.auth-label {
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.auth-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(244, 228, 207, 0.2);
+  background: rgba(9, 5, 3, 0.8);
+  color: var(--text-main);
+}
+
+.auth-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(200, 162, 122, 0.6);
+}
+
+.auth-button-primary {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: none;
+  background: var(--accent);
+  color: #1b100a;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-button-primary:hover {
+  filter: brightness(1.05);
+}
+
+.auth-footer {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.auth-link {
+  color: var(--accent-soft);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Global reset-ish */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+/* SEARCH PAGE LAYOUT */
+
+/* container from SearchAssets uses inline styles for background etc.,
+   so we only handle the grid of controls here */
+.search-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.1fr) minmax(0, 1.1fr);
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+/* tablet */
+@media (max-width: 900px) {
+  .search-row {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+
+  /* make the last select wrap under on its own row */
+  .search-row > *:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* phone */
+@media (max-width: 640px) {
+  .search-row {
+    grid-template-columns: 1fr;
+  }
+
+  .search-row > * {
+    width: 100%;
+  }
+}
